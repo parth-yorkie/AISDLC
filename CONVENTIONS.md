@@ -5,10 +5,11 @@ Rules shared by every phase. Paths are relative to the project root after instal
 ## Task folder
 
 - Location: `artifacts/tasks/<slug>/`. Use the tracker key as the slug (`PROJ-123`), or a short kebab-case title if there is none.
+- Find tasks with `ls artifacts/tasks/` and open files by path. Search tools may skip this folder.
 - State: `meta.yaml`, created from `.aisdlc/config/task.example.yaml`.
 - Templates: `.aisdlc/artifacts/templates/`. Keep every heading; write `None` where nothing applies.
-- Commit all `*.md` files and `meta.yaml`. Never commit `attachments/`, credentials or other secrets. If ticket text contains a secret, replace it with `[REDACTED]` and tell the user.
-- Commit only when the user asks or agrees.
+- Task files stay in the project folder. Do not commit, push or suggest git unless the user asks.
+- Never store credentials or other secrets. If ticket text contains one, replace it with `[REDACTED]` and tell the user.
 
 ## Writing rules
 
@@ -79,7 +80,7 @@ If `intent.md` or `tech.md` changed, clear its own sign-off too.
 
 1. If read-only mode is on, ask the user to end it first.
 2. Set `complete: false` and `completed_at: null` for each reopened phase.
-3. For each affected sign-off, set `approved: false` and clear `approved_by` and `approved_at`.
+3. For each affected sign-off, add a line to `history` with the artifact, approver, approval time and reason for reopening. Then set `approved: false` and clear `approved_by` and `approved_at`.
 4. Set `invalidated_at`, `invalidated_reason`, and `current_phase` to the earliest reopened phase.
 5. Skip phases listed in `lite.skipped_phases`.
 
@@ -89,4 +90,4 @@ If `intent.md` or `tech.md` changed, clear its own sign-off too.
 
 ## Source of truth
 
-After sign-off, `spec.md` and `plan.md` in the repo override the ticket. If the ticket is reopened, treat it as a scope change.
+After sign-off, `spec.md` and `plan.md` in the task folder override the ticket. If the ticket is reopened, treat it as a scope change.

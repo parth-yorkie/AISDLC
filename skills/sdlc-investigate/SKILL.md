@@ -28,10 +28,7 @@ From now on, write only `investigation.md`. Use only read-only shell commands. N
 1. Summarise the impact and the top things that must not break. Ask the user to acknowledge them; this is recommended, not blocking.
 2. If a finding changes the requirements, recommend looping back to clarify, or to intake in Lite.
 3. In Lite, if the work no longer fits the Lite conditions, recommend Full. If the user agrees, after step 5 set `mode: full`, clear the `lite` values and go to `sdlc-clarify`, then recheck this investigation.
-4. Ask the user to run this in their own terminal, from the project root:
-
-   `python3 .aisdlc/hooks/investigate_guard.py end <slug>`
-
-5. When they say it is done, check that `modes.investigate_read_only` is `false`. Then complete the phase, or loop back.
+4. Ask the user to review the file and send this message on its own: `End investigation <slug>`
+5. That message clears the flag through the hook. Check that `modes.investigate_read_only` is now `false`, then complete the phase or loop back. If it is still `true`, do not change it yourself; point the user to "End read-only mode" in `.aisdlc/hooks/README.md`.
 
 **Next:** `sdlc-tech-select`, or `sdlc-plan` in Lite.

@@ -16,6 +16,6 @@ Connect your tracker to your AI tool with its MCP server or command-line tool. W
 
 > I could not load this ticket. Connect {service}, or paste the description and comments here.
 
-**Writing:** post only the plan link, after the plan is approved, committed and pushed. If posting is unavailable or fails, give the user this to paste:
+**Writing:** after the plan is approved, post this comment and attach `plan.md` if the tool supports it. If posting is unavailable or fails, give the user the comment to paste and ask them to attach `plan.md`:
 
-> Implementation plan approved by {name}, {role}: {link to committed plan.md}
+> Implementation plan approved by {name}, {role}. Summary: {one or two sentences}. Full plan: plan.md

@@ -8,7 +8,6 @@ source_of_truth:
     path: .
     plan_path: null           # artifacts/tasks/<slug>/plan.md
 sync:
-  last_plan_commit_sha: null
   jira_comment_posted: false
 
 mode: full                    # full | lite
@@ -32,3 +31,4 @@ sign_offs:                    # approved_by: { name: ..., role: ... }
   plan: { approved: false, approved_by: null, approved_at: null }
 invalidated_at: null
 invalidated_reason: null
+history: []                   # past approvals that were reopened

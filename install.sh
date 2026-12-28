@@ -33,12 +33,6 @@ cp "$pack/artifacts/templates/"*.md "$shared/artifacts/templates/"
 mkdir -p "$project/.$tool/skills"
 cp -R "$pack/skills/"sdlc-* "$project/.$tool/skills/"
 
-# Keep attachments out of git
-ignore='artifacts/tasks/**/attachments/*'
-if ! grep -qxF "$ignore" "$project/.gitignore" 2>/dev/null; then
-  printf '\n# AISDLC\n%s\n' "$ignore" >> "$project/.gitignore"
-fi
-
 echo "Installed AISDLC for $tool in $project"
 
 # Hook
@@ -51,4 +45,4 @@ elif ! grep -q investigate_guard.py "$project/$settings"; then
 fi
 
 echo
-echo "Next: restart $tool, open the project and say: Run sdlc-orchestrator for <ticket link>"
+echo "Next: restart $tool, open the project and say: Run AISDLC for <ticket link>"

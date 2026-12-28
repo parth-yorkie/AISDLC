@@ -10,6 +10,16 @@
           }
         ]
       }
+    ],
+    "BeforeAgent": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .aisdlc/hooks/investigate_guard.py"
+          }
+        ]
+      }
     ]
   }
 }

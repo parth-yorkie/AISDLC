@@ -54,7 +54,7 @@
 |--------|--------|--------------|
 | Intake → spec sign-off | | `phases.intake.completed_at` → `sign_offs.spec.approved_at` |
 | Spec sign-off → plan approval | | `sign_offs.spec.approved_at` → `sign_offs.plan.approved_at` |
-| Spec edits after plan approval | 0 | `git log` on `spec.md` after `sign_offs.plan.approved_at` |
+| Spec edits after plan approval | 0 | `spec.md` entries in `history` in `meta.yaml` |
 | Lite: intake → plan approval | | `phases.intake.completed_at` → `sign_offs.plan.approved_at` |
 
 ### Product

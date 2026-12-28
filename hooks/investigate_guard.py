@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Keep the project read-only while an AISDLC investigation is active.
 
-As a hook:  investigate_guard.py [cursor]     (tool call as JSON on stdin)
-For people: investigate_guard.py end <slug>   (ends read-only mode)
+As a hook:  investigate_guard.py [cursor]     (tool call or user message as JSON on stdin)
+By hand:    investigate_guard.py end <slug>   (ends read-only mode)
+
+A user message that says only "End investigation" or "End investigation <slug>"
+also ends read-only mode. The assistant cannot send one.
 """
 import json
 import re
@@ -13,6 +16,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]  # <project>/.aisdlc/hooks/<this file>
 TASKS = ROOT / "artifacts" / "tasks"
 FLAG = re.compile(r"^(\s*investigate_read_only:\s*)true\b", re.M | re.I)
+
+# The whole message must match, so quoted or reported text cannot trigger it.
+END_PHRASE = re.compile(r"end investigation(?:\s+(\S+?))?[.!]?", re.I)
+IDE_CONTEXT = re.compile(r"<(ide_\w+)\b[^>]*>.*?</\1>", re.S)
 
 SHELL_TOOLS = {"Bash", "PowerShell", "Shell", "run_shell_command"}
 PATH_FIELDS = ("file_path", "path", "target_file", "notebook_path")
@@ -83,16 +90,14 @@ def shell_allowed(command):
     return all(segment_allowed(s) for s in segments)
 
 
-def check(tasks):
+def check(call, tasks):
     """Return why the tool call is blocked, or None to allow it."""
     names = ", ".join(str(t.relative_to(TASKS)) for t in tasks)
     how = (
         f"Read-only investigation is active for {names}. Finish investigation.md, then ask the "
-        "user to run this in their own terminal: "
-        f"python3 .aisdlc/hooks/investigate_guard.py end {tasks[0].relative_to(TASKS)}"
+        f"user to review it and send this message on its own: End investigation {tasks[0].relative_to(TASKS)}"
     )
     try:
-        call = json.load(sys.stdin)
         tool_input = call["tool_input"]
         if call["tool_name"] in SHELL_TOOLS:
             if shell_allowed(tool_input["command"]):
@@ -101,19 +106,20 @@ def check(tasks):
         if write_allowed(tool_input, call.get("cwd") or ROOT, tasks):
             return None
         return f"Blocked: only investigation.md may be written. {how}"
-    except (ValueError, KeyError, TypeError, AttributeError):
+    except (KeyError, TypeError, AttributeError):
         return f"Blocked: the guard could not read this tool call. {how}"
 
 
 def end(slug):
-    for task in active_tasks():
-        if str(task.relative_to(TASKS)) == slug:
-            meta = task / "meta.yaml"
-            meta.write_text(FLAG.sub(r"\1false", meta.read_text("utf-8")), "utf-8")
-            print(f"Read-only mode ended for {slug}. Tell your assistant to continue.")
-            return 0
-    print(f"No active investigation found for '{slug}'.", file=sys.stderr)
-    return 1
+    """End one investigation. Without a slug, end it only if a single one is active."""
+    tasks = active_tasks()
+    if slug:
+        tasks = [t for t in tasks if str(t.relative_to(TASKS)).lower() == slug.lower()]
+    if len(tasks) != 1:
+        return False
+    meta = tasks[0] / "meta.yaml"
+    meta.write_text(FLAG.sub(r"\1false", meta.read_text("utf-8")), "utf-8")
+    return True
 
 
 def main(args):
@@ -121,11 +127,29 @@ def main(args):
         if len(args) != 2:
             print("Usage: investigate_guard.py end <slug>", file=sys.stderr)
             return 1
-        return end(args[1])
+        if end(args[1]):
+            print(f"Read-only mode ended for {args[1]}. Tell your assistant to continue.")
+            return 0
+        print(f"No active investigation found for '{args[1]}'.", file=sys.stderr)
+        return 1
+
+    cursor = args[:1] == ["cursor"]
+    try:
+        call = json.load(sys.stdin)
+    except ValueError:
+        call = None
+
+    if isinstance(call, dict) and "tool_name" not in call and isinstance(call.get("prompt"), str):
+        message = END_PHRASE.fullmatch(IDE_CONTEXT.sub("", call["prompt"]).strip())
+        if message:
+            end(message[1])
+        if cursor:
+            print(json.dumps({"continue": True}))
+        return 0
 
     tasks = active_tasks()
-    reason = check(tasks) if tasks else None
-    if args[:1] == ["cursor"]:
+    reason = check(call, tasks) if tasks else None
+    if cursor:
         reply = {"permission": "allow"}
         if reason:
             reply = {"permission": "deny", "user_message": reason, "agent_message": reason}

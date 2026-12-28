@@ -15,10 +15,18 @@ Each block tells the assistant why and what to do next. Tests and builds are blo
 
 ## End read-only mode
 
-Run this in your own terminal, from the project folder. The assistant cannot run it:
+Send this as a message on its own. Add the task name if more than one investigation is active:
+
+```
+End investigation PROJ-123
+```
+
+The hook acts only on messages the user sends, so the assistant cannot end the mode itself.
+
+If that does not work, run this in a terminal from the project folder:
 
 ```bash
-python3 .aisdlc/hooks/investigate_guard.py end <slug>
+python3 .aisdlc/hooks/investigate_guard.py end PROJ-123
 ```
 
 ## Setup
@@ -31,11 +39,12 @@ python3 .aisdlc/hooks/investigate_guard.py end <slug>
 | Cursor | [cursor.hooks.json](cursor.hooks.json) | `.cursor/hooks.json` |
 | Gemini CLI | [gemini.settings.json](gemini.settings.json) | `.gemini/settings.json` |
 
-**Check it works:** during an investigation, ask the assistant to create `test.txt`. It should be blocked.
+**Check it works:** during an investigation, ask the assistant to create `test.txt`. It should be blocked. Then send `End investigation` and ask again; it should work.
 
 ## Limits
 
 - MCP tools are not checked. Disconnect any that can edit files, or require approval for them.
 - If `python3` is missing, the hook cannot run and nothing is blocked.
 - Open the project at its root folder, where `.aisdlc/` is.
+- A scheduled prompt or another session that sends exactly `End investigation` would also end the mode.
 - This prevents mistakes. It is not a security sandbox.

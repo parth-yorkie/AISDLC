@@ -1,4 +1,4 @@
-# AISDLC Delivery Pack — Planning Document (v1.4)
+# AISDLC Delivery Pack — Planning Document (v1.5)
 
 **Purpose:** Portable, high-class **AI SDLC** from **greenfield discovery** or **tracker link** → **`plan.md`**.  
 **Scope boundary:** Optional **Phase 0** + phases **1–6** (through **Plan**). No implement, verify, review, or harden in v1.  
@@ -83,9 +83,9 @@ Third-party tools: **assume user connects** MCP; skills fail gracefully with con
 
 | Was (v1.0 draft) | Playbook | **Fix for v1.1** |
 |------------------|----------|------------------|
-| Gitignore `artifacts/tasks/**` | Commit `intent.md`, `spec.md`, `plan.md` for audit (authors, timestamps, PR review vs plan) | **Commit** task markdown under `artifacts/tasks/<slug>/` (§17, decision 1). **Gitignore only** `attachments/**` binaries and secrets. Encourage PR that adds/updates plan artifacts alongside code later. |
+| Gitignore `artifacts/tasks/**` | Commit `intent.md`, `spec.md`, `plan.md` for audit (authors, timestamps, PR review vs plan) | Superseded in v1.5: task files stay local in `artifacts/tasks/<slug>/`, because users do not work in git (§17, decision 7). The audit trail is kept in `meta.yaml`. |
 
-Add to `CONVENTIONS.md`: artifact commits use normal git history; `meta.yaml` records last commit SHA when synced.
+`meta.yaml` records each approver, role and time. When an approval is reopened, it moves to `history` with the reason. This is weaker than git: the earlier file text is not kept, and local files need their own backup.
 
 ---
 
@@ -105,15 +105,14 @@ source_of_truth:
     path: .
     plan_path: artifacts/tasks/GWCL-449/plan.md
 sync:
-  last_plan_commit_sha: null
   jira_comment_posted: false
 ```
 
 **Orchestrator rules (minimum v1):**
 
 1. Always record `tracker.id` + URL in `meta.yaml` at intake.
-2. After **plan approval** and **git commit** of `plan.md`, post Jira/Linear comment with link to committed file (automatic when MCP write is connected; otherwise print a ready-to-paste snippet with the link). Write-back never blocks plan approval: if posting fails, print the snippet and leave `sync.jira_comment_posted: false` until the comment is posted. Record the plan commit in `sync.last_plan_commit_sha` in a follow-up commit, since a commit cannot contain its own SHA.
-3. Document authority: **signed-off `spec.md` / `plan.md` in repo** override stale ticket text unless PM explicitly reopens scope in tracker, which triggers loop-back (§7).
+2. After **plan approval**, post a Jira/Linear comment with the approver and a short summary, attaching `plan.md` where supported (automatic when MCP write is connected; otherwise print a ready-to-paste snippet). Write-back never blocks plan approval: if posting fails, print the snippet and leave `sync.jira_comment_posted: false` until the comment is posted.
+3. Document authority: **signed-off `spec.md` / `plan.md` in the task folder** override stale ticket text unless PM explicitly reopens scope in tracker, which triggers loop-back (§7).
 
 ---
 
@@ -157,7 +156,7 @@ The orchestrator sets `modes.investigate_read_only: true` in `meta.yaml` as its 
 | Every other file, inside or outside `repo_root` | Deny | Read-only investigation; also covers user-level hook settings |
 | Shell commands | Allow known read-only commands only | `sed -i`, redirects and `git checkout` bypass write/edit tool blocks |
 
-**Leaving read-only mode:** only the user can clear the flag, whether the task is advancing to the next phase or looping back to clarify. The user runs `python3 .aisdlc/hooks/investigate_guard.py end <slug>` in their own terminal. This works the same on every host, and the hook stops the agent from running it. After that, the orchestrator can update `meta.yaml` again.
+**Leaving read-only mode:** only the user can clear the flag, whether the task is advancing to the next phase or looping back to clarify. The user sends `End investigation <slug>` as a chat message. A prompt hook sees it and clears the flag; the agent cannot send user messages. A terminal command is the fallback (see `hooks/README.md`). After that, the orchestrator can update `meta.yaml` again.
 
 **Block messages:** every denial must say why it was blocked and how to proceed, on stderr or in the host's hook message field. For example:
 
@@ -181,7 +180,7 @@ Document these rules, the message format and the exit step in `hooks/README.md`.
 |--------|--------|--------------|
 | Time intake → spec sign-off | | `phases.intake.completed_at` → `sign_offs.spec.approved_at` |
 | Time spec sign-off → plan approval | | `sign_offs.spec.approved_at` → `sign_offs.plan.approved_at` |
-| Post–plan-approval spec edits (churn) | 0 | git log on `spec.md` after `sign_offs.plan.approved_at` |
+| Post–plan-approval spec edits (churn) | 0 | `spec.md` entries in `history` |
 
 ### Product (feature success — from spec)
 | Metric | Target | Telemetry / proof |
@@ -259,7 +258,7 @@ Leading: cycle time between phase timestamps. Lagging: spec churn after plan app
 
 **Rules (`meta.yaml` + orchestrator):**
 
-1. **Upstream artifact edited** (git diff or explicit “reopen phase X”) → invalidate **all downstream** sign-offs and phase-complete flags:
+1. **Upstream artifact edited** (file modified after completion and confirmed by the user, or explicit “reopen phase X”) → invalidate **all downstream** sign-offs and phase-complete flags:
 
 | Edited artifact | Invalidate |
 |-----------------|------------|
@@ -274,7 +273,7 @@ Leading: cycle time between phase timestamps. Lagging: spec churn after plan app
 
    In **Lite**, ignore phases listed in `skipped_phases`. Late requirements are **appended** to `intake.md` with a date and source; the original verbatim text is never rewritten.
 
-2. Set `meta.yaml` `invalidated_at`, `invalidated_reason`, reset `current_phase` to earliest affected phase. For each invalidated sign-off, set `approved: false` and clear `approved_by` and `approved_at`; git history keeps the earlier approval.
+2. Set `meta.yaml` `invalidated_at`, `invalidated_reason`, reset `current_phase` to earliest affected phase. For each invalidated sign-off, set `approved: false` and clear `approved_by` and `approved_at`, after copying the earlier approval to `history`.
 
 3. **Re-entry:** user says `re-run sdlc-investigate` (etc.); orchestrator refuses to skip invalidated phases.
 
@@ -342,10 +341,10 @@ artifacts/tasks/<slug>/ # §17, decision 1
   tech.md               # full path only
   spec.md               # full path only
   plan.md
-  attachments/          # GITIGNORE binaries only
+  attachments/
 ```
 
-**Commit:** all `*.md` + `meta.yaml` except secrets. **Ignore:** `attachments/*`, `*.env`, credentials.
+**Storage:** local only. The pack never commits or pushes. Do not add `artifacts/tasks/` to a git ignore file: AI search tools then skip it and lose track of tasks. Never store credentials.
 
 ### `meta.yaml` state
 
@@ -369,6 +368,7 @@ sign_offs:
   # once approved: approved_by: { name: ..., role: ... }, approved_at: ISO 8601 timestamp
 invalidated_at: null
 invalidated_reason: null
+history: []                   # past approvals that were reopened
 ```
 
 The agent records a sign-off only after a person explicitly approves, using the name and role that person gives. It never infers an approver or approves on someone's behalf.
@@ -458,8 +458,9 @@ Intake and clarify are confirmations by whoever is running the task, recorded in
 
 ### Playbook alignment
 
-- [ ] Task markdown **committed** for audit (not gitignored)?
-- [ ] SoT + Jira comment (or printed snippet) with plan link after approval, without blocking approval?
+- [ ] Approvals and reopened approvals recorded in `meta.yaml`, with no git step for the user?
+- [ ] A non-technical user can install, review and approve using only the README?
+- [ ] SoT + Jira comment (or printed snippet) after approval, without blocking approval?
 - [ ] Policy skills config + flagged concerns in spec?
 - [ ] Investigate hook allows `investigation.md`, blocks `meta.yaml`, hook config and shell writes, and explains each block?
 - [ ] Sign-offs record `approved_by` and `approved_at`?
@@ -526,16 +527,17 @@ implement → verify → review → harden; reads approved `plan.md` + `spec.md`
 
 ## 17. Decisions
 
-These settle the open questions from v1.2.
+Decisions 1–6 settle the open questions from v1.2. Decision 7 was added in v1.5.
 
 | # | Topic | Decision | Why |
 |---|-------|----------|-----|
-| 1 | **Folder convention** | `artifacts/tasks/<slug>/` | Clearer than `intent/<slug>/` for tasks with six or more files, and still in git |
+| 1 | **Folder convention** | `artifacts/tasks/<slug>/` | Clearer than `intent/<slug>/` for tasks with six or more files |
 | 2 | **Phase 0 template** | Single `intent.md` with an optional `## Market & Competitor Context` section | Avoids two overlapping files; `research.md` is split out only above about 2 pages |
 | 3 | **Lite trigger** | Agent suggests, human confirms | Keeps `meta.yaml` auditable without engineers having to remember the flag on small bugs |
 | 4 | **Policy skills** | Explicit `config/policies.yaml` | Deterministic and auditable; discovery by naming convention could silently miss a policy |
-| 5 | **SoT after sign-off** | Repo `spec.md` / `plan.md` wins over the ticket | Matches the playbook's committed-artifact model; reopening the ticket triggers loop-back (§7) |
+| 5 | **SoT after sign-off** | Approved `spec.md` / `plan.md` wins over the ticket | Approved files are the agreed version; reopening the ticket triggers loop-back (§7) |
 | 6 | **Jira write-back** | Optional: auto-post if MCP write is connected, otherwise print a copy-paste snippet | MCP permission issues cannot block plan approval in v1 |
+| 7 | **Git** | Not needed by users; task files stay local | Users install the skills and review files; they do not work in git |
 
 ---
 
@@ -548,6 +550,7 @@ These settle the open questions from v1.2.
 | 2026-12-28 | v1.2 — Lite skips clarify without blocking; tech gate aligned; loop-back covers intent, intake and plan; investigate hook rules and exit step; `meta.yaml` state and named approvers; plan handoff bar; policy config setup; defaults for open questions |
 | 2026-12-28 | v1.3 — open questions settled (§17): single `intent.md`, human-confirmed Lite, non-blocking Jira write-back |
 | 2026-12-28 | v1.4 — pack scaffolded; installer added; one command ends read-only mode on every host; hook blocks all other writes |
+| 2026-12-28 | v1.5 — user-centred README; no git or terminal steps for users; investigation ends with a chat message; reopened approvals kept in `history` |
 
 ---
 
