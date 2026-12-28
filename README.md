@@ -1,4 +1,4 @@
-# AISDLC: from request to approved plan
+# AISDLC: Give your AI assistant an idea
 
 Give your AI assistant a ticket or an idea. It asks the right questions, studies the project and writes a clear plan. **You review each step, and nothing moves forward without your OK.**
 
