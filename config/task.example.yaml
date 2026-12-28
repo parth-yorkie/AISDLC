@@ -1,0 +1,20 @@
+# Optional: duplicate per task as artifacts/tasks/<slug>/meta.yaml
+task_id: PROJ-0000
+title: Example task
+source_url: https://your-tracker.example/browse/PROJ-0000
+repo_root: .
+current_phase: intake
+phases:
+  intake: { status: in_progress }
+  clarify: { status: blocked, reason: "awaiting intake" }
+  investigate: { status: blocked, reason: "awaiting clarify" }
+  tech_select: { status: blocked, reason: "awaiting investigation" }
+  spec: { status: blocked, reason: "awaiting tech_select" }
+  plan: { status: blocked, reason: "awaiting spec sign-off" }
+  implement: { status: blocked, reason: "awaiting plan approval" }
+  verify: { status: blocked, reason: "awaiting implementation" }
+  review: { status: blocked, reason: "awaiting verify" }
+  harden: { status: blocked, reason: "optional" }
+sign_offs:
+  spec: false
+  plan: false
