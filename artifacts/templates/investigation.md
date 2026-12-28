@@ -1,58 +1,47 @@
 # Investigation: {{title}}
 
-- **Task ID:** {{task_id}}
-- **Read-only:** yes (no product code changes in this phase)
-- **Clarify artifact:** [clarify.md](./clarify.md)
+## Summary
 
-## Executive summary
+<!-- What exists today and what the task affects. -->
 
-<!-- 3–6 sentences: what exists today and what will move. -->
+## Repo constraints
 
-## Architecture map
+| Constraint | Source |
+|------------|--------|
+| | |
 
-```mermaid
-flowchart LR
-  subgraph touched
-    A[Component]
-  end
-```
+## How it works today
 
-<!-- Or ASCII / bullet hierarchy if mermaid is overkill. -->
-
-## Entry points
-
-| Surface | Path / symbol | Role |
-|---------|---------------|------|
-| | | |
+<!-- Trace the flow. Add a diagram only if it helps. -->
 
 ## What this touches
 
--
+| Area | Location (`path:line`) | Why |
+|------|------------------------|-----|
+| | | |
 
 ## Must not break
 
--
+| Behaviour | Location | Existing test |
+|-----------|----------|---------------|
+| | | |
 
-## Related tests and observability
+## Tests and monitoring
 
-| Kind | Location | Notes |
-|------|----------|-------|
-| Unit | | |
-| Integration | | |
-| Metrics / logs | | |
+| Type | Location or command | Coverage |
+|------|---------------------|----------|
+| | | |
 
 ## Data and integrations
 
-| System | Direction | Notes |
-|--------|-----------|-------|
+| System | Reads or writes | Notes |
+|--------|-----------------|-------|
 | | | |
 
-## Unknowns → clarify or spec
+## Unknowns
 
-| Unknown | Suggested phase to resolve |
-|---------|----------------------------|
+| Unknown | Resolve in |
+|---------|------------|
 | | |
 
 ## Assumptions
-
--

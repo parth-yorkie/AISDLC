@@ -1,43 +1,21 @@
-# Connectors (MCP and host integrations)
+# Connectors
 
-Skills **detect capabilities** at runtime: try tracker/git MCP tools first; if none respond, ask the user to connect or paste exports.
+Connect your tracker to your AI tool with its MCP server or command-line tool. Without one, paste the ticket.
 
-## Jira / Atlassian
+| Tracker | Recognise it by | Load with |
+|---------|-----------------|-----------|
+| Jira | `atlassian.net/browse/PROJ-123` | Atlassian MCP |
+| Linear | `linear.app/.../issue/ABC-123` | Linear MCP |
+| GitHub | `github.com/.../issues/123` | GitHub MCP or `gh` |
 
-**Used by:** `sdlc-intake`
+## Agent rules
 
-| Capability | Typical MCP / tool |
-|------------|-------------------|
-| Issue fields | Summary, description, status, assignee, priority, labels |
-| Comments | Full thread, author, timestamps |
-| Attachments | List + download to `artifacts/tasks/<slug>/attachments/` |
+**Reading:** load the title, description, all comments, status, priority, labels and attachment list. Follow pagination to the end. Save attachments to the task's `attachments/` folder when possible.
 
-**Match hints:** `atlassian.net`, `/browse/PROJ-123`, issue keys `^[A-Z][A-Z0-9]+-\d+$`
+**If loading fails,** say this and wait. Never invent ticket content:
 
-If Jira MCP is unavailable:
+> I could not load this ticket. Connect {service}, or paste the description and comments here.
 
-1. Say clearly: **Connect Jira MCP** (or Atlassian) and retry.
-2. Or user pastes: description, comments (export), and attachment links → still write `intake.md` with a **Source: manual paste** note.
+**Writing:** post only the plan link, after the plan is approved, committed and pushed. If posting is unavailable or fails, give the user this to paste:
 
-## Linear
-
-Same pattern: issue URL, comments, attachments. Filter `linear.app` links.
-
-## GitHub / GitLab
-
-Issue or PR URL → title, body, comments, linked files. Use host `gh` CLI or forge MCP when present.
-
-## Local repository
-
-**Used by:** investigate, tech-select, implement
-
-- `repo_root` in `meta.yaml` defaults to workspace root unless user sets another path.
-- Read-only until `sdlc-implement`.
-
-## Warning text (standard)
-
-When a required connector is missing for live fetch:
-
-> Connect **{service}** (MCP or host integration) to load this ticket automatically, or paste the ticket description and comments here.
-
-Do **not** invent ticket content.
+> Implementation plan approved by {name}, {role}: {link to committed plan.md}

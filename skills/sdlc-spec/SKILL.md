@@ -1,42 +1,24 @@
 ---
 name: sdlc-spec
-description: >-
-  Phase 5: Draft spec.md with scope, acceptance criteria, options, risks; mark
-  assumptions. Use after tech selection or when user wants a specification.
+description: AISDLC phase 5. Writes spec.md with scope, testable acceptance criteria, options, risks, non-functional needs, rollout and policy conflicts. Use after the stack is confirmed or when a task in the pipeline needs a specification.
 ---
 
 # SDLC spec (phase 5)
 
-**Reads:** `tech.md`, `investigation.md`, `clarify.md`, `intake.md`  
-**Emits:** `spec.md`  
-**Gate:** `tech.md` complete.
+**Input:** all earlier artifacts · **Output:** `spec.md` · **Gate:** product owner sign-off
 
-## Step 1 — Gate
+Read `.aisdlc/CONVENTIONS.md` first. Lite skips this phase.
 
-Refuse without `tech.md`.
+1. Read every policy listed in `.aisdlc/config/policies.yaml`. If the file is missing, warn the user and write "No policy skills configured" in the policy section. If a listed policy cannot be read, stop and tell the user. Never use the example file.
+2. Write `spec.md` from the template:
+   - Give each acceptance criterion an ID and a clear pass/fail test.
+   - Compare at least two options for any real design choice, and say which you recommend.
+   - Fill in non-functional requirements, observability and rollout. Use measurable targets.
+   - Add a row for each relevant policy requirement and mark conflicts.
+3. Resolve every policy conflict with its owner, or record the waiver with who approved it and why.
+4. Ask the product owner to sign off. Point out the main risks, assumptions and options.
+5. Record `sign_offs.spec` and complete the phase.
 
-## Step 2 — Draft spec
+Do not ask for sign-off while a policy conflict is unresolved.
 
-Template: [spec.md](../../artifacts/templates/spec.md).
-
-Requirements:
-
-1. **Acceptance criteria** — each AC testable; map to verify phase.
-2. **Options considered** — at least two for non-trivial design forks.
-3. **Risks** — technical and delivery.
-4. Every inferred fact → **Assumptions** section (and inline tags where helpful).
-5. **Non-goals** explicit to prevent scope creep.
-
-## Step 3 — Sign-off stop
-
-Set `sign_offs.spec: false`. Present spec to user; **do not** run `sdlc-plan` until user explicitly signs off.
-
-On sign-off: `sign_offs.spec: true`, `phases.spec: complete`, `current_phase: plan`, `phases.plan: in_progress`, update spec header **Sign-off:** approved + date.
-
-## User summary
-
-1. AC count and top risks
-2. Options table verdict summary
-3. **Ask:** spec sign-off, then **`sdlc-plan`**
-
-No implementation.
+**Next:** `sdlc-plan`.

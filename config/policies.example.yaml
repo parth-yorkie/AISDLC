@@ -1,0 +1,9 @@
+# Copy to policies.yaml in this folder, then replace these placeholders.
+# sdlc-spec reads every file listed here. Paths are relative to the project root.
+policies:
+  - name: security-policy
+    path: docs/policies/security.md
+    owner: Security lead
+  - name: brand-voice
+    path: docs/policies/brand.md
+    owner: Marketing lead

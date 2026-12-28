@@ -1,31 +1,23 @@
 # Clarify: {{title}}
 
-- **Task ID:** {{task_id}}
-- **Intake artifact:** [intake.md](./intake.md)
+## Repo constraints
 
-## Context used
-
-- Repo signals consulted (paths, docs, configs):
--
+| Constraint | Source |
+|------------|--------|
+| | |
 
 ## Questions and answers
 
-| # | Question | Rationale (why this matters) | Answer | Answered by | Date |
-|---|----------|------------------------------|--------|-------------|------|
+| # | Question | Why it matters | Answer | Answered by | Date |
+|---|----------|----------------|--------|-------------|------|
 | 1 | | | | | |
 
-<!-- Add rows until no high-value questions remain. -->
+## Decisions
 
-## Decisions locked
-
-| Decision | Source (ticket / user / default) |
-|----------|----------------------------------|
+| Decision | Source |
+|----------|--------|
 | | |
 
-## Out of scope (explicit)
-
--
+## Out of scope
 
 ## Assumptions
-
--

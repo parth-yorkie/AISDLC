@@ -1,52 +1,25 @@
 ---
 name: sdlc-intake
-description: >-
-  Phase 1: Load a Jira/Linear/GitHub (or paste) task into intake.md with verbatim
-  request text, comments, and attachments. Use when the user shares a PM ticket
-  link or says run intake / AISDLC phase 1.
+description: AISDLC phase 1. Captures a Jira, Linear, GitHub or pasted request word for word in intake.md. Use when the user shares a ticket to plan or asks to run intake.
 ---
 
 # SDLC intake (phase 1)
 
-**Emits:** `artifacts/tasks/<task-slug>/intake.md`  
-**Gate:** None (entry phase). **Blocks:** clarify until `intake.md` exists.
+**Output:** `intake.md` · **Gate:** user confirms the capture is complete
 
-## Step 1 — Resolve task identity
+Read `.aisdlc/CONVENTIONS.md` first.
 
-1. From URL or user input, derive `task_id` (e.g. `PROJ-4821`) and `task-slug` (see [CONVENTIONS.md](../../CONVENTIONS.md)).
-2. Create `artifacts/tasks/<task-slug>/` and initialize `meta.yaml` from [config/task.example.yaml](../../config/task.example.yaml).
-3. Set `meta.phases.intake.status: in_progress`.
+1. Find or create the task folder. If `meta.yaml` exists, resume it; never overwrite it.
+2. Load the request by following `.aisdlc/connectors/README.md`. If it cannot be loaded, stop and ask for a paste.
+3. Fill in `source_of_truth.tracker` and `source_of_truth.repo` in `meta.yaml`. Set `requirements: repo` if there is no tracker.
+4. Write `intake.md` from the template:
+   - Copy the description exactly, and quote comments that add requirements or decisions.
+   - List every attachment, noting any you could not read.
+   - Link `intent.md` under Source if it exists.
+   - List gaps, but do not fill them with guesses.
+5. Show the summary, attachments and gaps. Ask the user to confirm nothing is missing.
+6. Complete the phase, then assess Lite mode. In Lite, you may ask one short round of questions; record the answers in `intake.md`.
 
-## Step 2 — Fetch source (MCP)
+Do not discuss solutions or technology yet.
 
-Follow [connectors/README.md](../../connectors/README.md).
-
-1. Discover Jira / Linear / GitHub / forge MCP or CLI (`gh`, `origin`, etc.).
-2. Load: title, description, status, priority, assignee, labels, **full comments**, **attachment list** (download to `attachments/` when tools allow).
-3. If fetch fails: emit standard connector warning; **stop** unless user pastes content or connects.
-
-## Step 3 — Write artifact
-
-Use [artifacts/templates/intake.md](../../artifacts/templates/intake.md).
-
-**Non-negotiable:**
-
-1. **Verbatim request** — copy description/body **exactly** as in the ticket (no paraphrase).
-2. Material comments quoted or copied verbatim when they carry requirements.
-3. Honest **Connector** status in frontmatter table.
-4. **Assumptions** section at end (e.g. attachment content not yet read).
-
-## Step 4 — Complete gate
-
-- Set `phases.intake.status: complete`, `current_phase: clarify`, timestamp.
-- Set `phases.clarify.status: in_progress` (was blocked).
-
-## Step 5 — User summary
-
-Reply with:
-
-1. Structured summary table (type, priority, gaps)
-2. Attachment inventory
-3. **Ask:** confirm verbatim capture is complete, then run **`sdlc-clarify`**
-
-Do **not** choose technology stack or edit application code in this phase.
+**Next:** `sdlc-clarify`, or `sdlc-investigate` in Lite.

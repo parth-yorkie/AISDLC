@@ -1,45 +1,37 @@
 ---
 name: sdlc-investigate
-description: >-
-  Phase 3: Read-only codebase investigation producing investigation.md—what
-  changes touch and what must not break. Use after clarify is complete.
+description: AISDLC phase 3. Reads the codebase without changing it and records what the task touches and must not break in investigation.md. Use after clarify, or after intake in Lite mode.
 ---
 
 # SDLC investigate (phase 3)
 
-**Reads:** `clarify.md`, `intake.md`  
-**Emits:** `investigation.md`  
-**Gate:** `clarify.md` complete (no open Q&A rows).
+**Input:** `intake.md`, `clarify.md` (not needed in Lite) · **Output:** `investigation.md` · **Gate:** user ends read-only mode
 
-## Step 1 — Gate
+Read `.aisdlc/CONVENTIONS.md` first.
 
-Refuse if `clarify.md` missing or clarify phase not `complete` in `meta.yaml`.
+## Start
 
-## Step 2 — Read-only exploration
+1. Pass the phase start checks.
+2. Set `current_phase: investigate`, then set `modes.investigate_read_only: true` as your **last** `meta.yaml` write.
 
-**Hard rule:** no edits to product code, configs that affect runtime, or dependencies.
+From now on, write only `investigation.md`. Use only read-only shell commands. Never work around a blocked write or change the flag, hooks or permissions.
 
-1. Resolve `repo_root` from `meta.yaml` or workspace.
-2. Map modules, entry points, and call paths related to the task.
-3. Identify tests, feature flags, migrations, external integrations.
-4. Spawn **explore** subagent when breadth is large ([AGENTS.md](../../AGENTS.md)).
+## Investigate
 
-## Step 3 — Write artifact
+1. In the target repo, read `CLAUDE.md`, `AGENTS.md`, then `README.md`.
+2. Trace the entry points, code paths, data and integrations involved.
+3. Find related tests, feature flags, migrations and monitoring.
+4. Write `investigation.md` from the template, citing `path:line` for findings. Separate what you saw from what you infer.
 
-Template: [investigation.md](../../artifacts/templates/investigation.md).
+## Finish
 
-Must include:
+1. Summarise the impact and the top things that must not break. Ask the user to acknowledge them; this is recommended, not blocking.
+2. If a finding changes the requirements, recommend looping back to clarify, or to intake in Lite.
+3. In Lite, if the work no longer fits the Lite conditions, recommend Full. If the user agrees, after step 5 set `mode: full`, clear the `lite` values and go to `sdlc-clarify`, then recheck this investigation.
+4. Ask the user to run this in their own terminal, from the project root:
 
-- **What this touches**
-- **Must not break** (regression-sensitive areas)
-- **Unknowns** routed to spec or back to clarify
+   `python3 .aisdlc/hooks/investigate_guard.py end <slug>`
 
-## Step 4 — Complete gate
+5. When they say it is done, check that `modes.investigate_read_only` is `false`. Then complete the phase, or loop back.
 
-`phases.investigate: complete`, `current_phase: tech_select`, `phases.tech_select: in_progress`.
-
-## User summary
-
-1. Short blast-radius statement
-2. Top 3 must-not-break items
-3. Next: **`sdlc-tech-select`**
+**Next:** `sdlc-tech-select`, or `sdlc-plan` in Lite.

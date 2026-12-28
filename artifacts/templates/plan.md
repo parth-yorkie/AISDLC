@@ -1,38 +1,66 @@
 # Plan: {{title}}
 
-- **Task ID:** {{task_id}}
-- **Spec:** [spec.md](./spec.md) (signed off: {{spec_signed_off}})
-- **Approved:** pending
+<!-- An engineer who never saw the conversation must be able to build from this file alone. -->
 
-## Strategy
+## Goal and context
 
-<!-- Short narrative: order of work and why. -->
+<!-- What to build, why, and the decisions already made. -->
 
-## Tasks
+**Background:** <!-- Links to earlier artifacts -->
 
-| ID | Task | Depends on | Owner | LOE |
-|----|------|------------|-------|-----|
-| P-1 | | — | | S/M/L |
+## Acceptance criteria
 
-## Sequencing
+<!-- Copy from spec.md. In Lite, write 3–5 here. -->
 
-```mermaid
-flowchart TD
-  P1[P-1] --> P2[P-2]
-```
+| ID | Criterion |
+|----|-----------|
+| AC-1 | |
+
+## Files to change
+
+| File | Create / change / delete | What changes | Task |
+|------|--------------------------|--------------|------|
+| | | | T-1 |
+
+## Tasks in order
+
+| ID | Task | Depends on | Size | Done when |
+|----|------|------------|------|-----------|
+| T-1 | | None | S / M / L | |
 
 ## Test plan
 
-| AC ID | Test type | Steps | Automation |
-|-------|-----------|-------|------------|
-| AC-1 | unit / e2e / manual | | |
+| AC | Command or manual steps | Expected output |
+|----|-------------------------|-----------------|
+| AC-1 | | |
 
-## Rollback plan
+## Risks
 
-## Definition of done (implementation phase)
+| Risk | Mitigation or rollback step |
+|------|-----------------------------|
+| | |
 
--
+## Rollout and rollback
+
+1.
+
+## Metrics
+
+### Delivery
+
+<!-- Full mode: delete the Lite row. Lite mode: keep only the Lite row. -->
+
+| Metric | Target | How measured |
+|--------|--------|--------------|
+| Intake → spec sign-off | | `phases.intake.completed_at` → `sign_offs.spec.approved_at` |
+| Spec sign-off → plan approval | | `sign_offs.spec.approved_at` → `sign_offs.plan.approved_at` |
+| Spec edits after plan approval | 0 | `git log` on `spec.md` after `sign_offs.plan.approved_at` |
+| Lite: intake → plan approval | | `phases.intake.completed_at` → `sign_offs.plan.approved_at` |
+
+### Product
+
+| Metric | Target | How measured |
+|--------|--------|--------------|
+| | | |
 
 ## Assumptions
-
--

@@ -1,6 +1,5 @@
-config/team-roster.yaml
-config/*.local.yaml
-artifacts/tasks/**/attachments/*
-!artifacts/tasks/**/attachments/.gitkeep
+.DS_Store
+__pycache__/
 *.env
 .env.*
+artifacts/tasks/**/attachments/*

@@ -1,20 +1,34 @@
-# Optional: duplicate per task as artifacts/tasks/<slug>/meta.yaml
-task_id: PROJ-0000
-title: Example task
-source_url: https://your-tracker.example/browse/PROJ-0000
-repo_root: .
-current_phase: intake
-phases:
-  intake: { status: in_progress }
-  clarify: { status: blocked, reason: "awaiting intake" }
-  investigate: { status: blocked, reason: "awaiting clarify" }
-  tech_select: { status: blocked, reason: "awaiting investigation" }
-  spec: { status: blocked, reason: "awaiting tech_select" }
-  plan: { status: blocked, reason: "awaiting spec sign-off" }
-  implement: { status: blocked, reason: "awaiting plan approval" }
-  verify: { status: blocked, reason: "awaiting implementation" }
-  review: { status: blocked, reason: "awaiting verify" }
-  harden: { status: blocked, reason: "optional" }
-sign_offs:
-  spec: false
-  plan: false
+# Copied to artifacts/tasks/<slug>/meta.yaml by sdlc-intake or sdlc-discover.
+source_of_truth:
+  requirements: jira          # jira (any tracker) | repo
+  tracker:
+    id: null
+    url: null
+  repo:
+    path: .
+    plan_path: null           # artifacts/tasks/<slug>/plan.md
+sync:
+  last_plan_commit_sha: null
+  jira_comment_posted: false
+
+mode: full                    # full | lite
+current_phase: intake         # discover | intake | clarify | investigate | tech_select | spec | plan
+phases:                       # add discover only if Phase 0 runs
+  intake: { complete: false, completed_at: null }
+  clarify: { complete: false, completed_at: null }
+  investigate: { complete: false, completed_at: null }
+  tech_select: { complete: false, completed_at: null }
+  spec: { complete: false, completed_at: null }
+  plan: { complete: false, completed_at: null }
+lite:
+  waiver_reason: null
+  skipped_phases: []
+modes:
+  investigate_read_only: false
+sign_offs:                    # approved_by: { name: ..., role: ... }
+  intent: { approved: false, approved_by: null, approved_at: null }
+  tech: { approved: false, approved_by: null, approved_at: null }
+  spec: { approved: false, approved_by: null, approved_at: null }
+  plan: { approved: false, approved_by: null, approved_at: null }
+invalidated_at: null
+invalidated_reason: null

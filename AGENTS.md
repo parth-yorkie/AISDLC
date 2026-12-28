@@ -1,45 +1,32 @@
-# AISDLC agent roles
+# AISDLC agent guide
 
-Logical agents are **plays** encoded as skills under `skills/`. The host runs one conversation; skills swap in procedure and gates.
+Turn a request into an approved `plan.md`. Never write product code.
 
-## Delivery plays (use skills, not ad-hoc prompts)
+Paths below are relative to the project root after installation.
 
-| Play | Skill | Output |
-|------|-------|--------|
-| **Intake** | `sdlc-intake` | Verbatim ticket capture |
-| **Clarify** | `sdlc-clarify` | High-value Q&A |
-| **Investigate** | `sdlc-investigate` | Read-only architecture map |
-| **Tech select** | `sdlc-tech-select` | Stack + blockers |
-| **Spec** | `sdlc-spec` | Scope, AC, options, risks |
-| **Plan** | `sdlc-plan` | Tasks + test plan |
-| **Implement** | `sdlc-implement` | Diffs + `implementation.md` |
-| **Verify** | `sdlc-verify` | AC pass/fail report |
-| **Review** | `sdlc-review` | Checklist + PR description |
-| **Harden** | `sdlc-harden` | Security/permissions pass |
+1. Start with the `sdlc-orchestrator` skill unless the user names a phase.
+2. Read `.aisdlc/CONVENTIONS.md` before any phase.
+3. Stop at every human gate. Never approve on a person's behalf.
 
-**Orchestrator** (`sdlc-orchestrator`) walks the chain and enforces gates.
+| Phase | Skill | Output |
+|-------|-------|--------|
+| 0 (optional) | `sdlc-discover` | `intent.md` |
+| 1 | `sdlc-intake` | `intake.md` |
+| 2 | `sdlc-clarify` | `clarify.md` |
+| 3 | `sdlc-investigate` | `investigation.md` |
+| 4 | `sdlc-tech-select` | `tech.md` |
+| 5 | `sdlc-spec` | `spec.md` |
+| 6 | `sdlc-plan` | `plan.md` |
 
-## When to spawn subagents
+## Subagents
 
-| Subagent | When | Why |
-|----------|------|-----|
-| **explore** | Investigate or clarify needs wide repo search | Fast map without loading full tree |
-| **generalPurpose** | Multi-repo or >20k LOC touch surface | Parallel read-only passes |
-| **ci-investigator** | Ticket cites failing CI | Root cause before planning |
-| **security-review** | User asks explicit security review on diff | Deep pass; optional vs `sdlc-harden` skill |
-| **bugbot** | User asks Bugbot-style review on local diff | Pre-PR quality |
+Use one only when it helps and the host supports it. Names vary by host.
 
-Do **not** spawn subagents for: writing artifacts from templates, updating `meta.yaml`, or single-file investigations.
+| Need | Type |
+|------|------|
+| Map a large repo | Read-only explorer |
+| Investigate several repos | One read-only agent per repo |
+| Ticket cites a failed CI run | CI investigator |
+| User wants broad market research | Deep research |
 
-## Human gates (non-negotiable)
-
-1. **Intake** — user confirms verbatim capture and attachments list.
-2. **Clarify** — user answers open questions (skill stops until answered).
-3. **Spec** — user **sign-off** (`meta.yaml` `sign_offs.spec: true`).
-4. **Plan** — user **approval** before `sdlc-implement`.
-5. **Verify** — user accepts failures/waivers before review.
-6. **Review** — user opens/merges PR; optional **harden** before merge.
-
-## Connectors
-
-See [connectors/README.md](./connectors/README.md). If MCP is missing, skills instruct the user to connect or paste exports—never invent ticket text.
+The main agent writes every artifact and `meta.yaml`.

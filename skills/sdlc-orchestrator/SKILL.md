@@ -1,57 +1,39 @@
 ---
 name: sdlc-orchestrator
-description: >-
-  Runs the AISDLC delivery pipeline phase-by-phase with gates: intake through
-  harden. Use when the user says AISDLC, run SDLC, intake from Jira, or advance
-  a task to the next phase.
+description: Runs a task from ticket or idea to an approved plan.md, one gated phase at a time. Use when the user says AISDLC or run SDLC, shares a ticket to plan, asks for the next phase or task status, or reports a scope change.
 ---
 
 # SDLC orchestrator
 
-Single-task **intake → delivery** chain. Each phase is a separate skill; this play sequences them and enforces [CONVENTIONS.md](../../CONVENTIONS.md).
+Read `.aisdlc/CONVENTIONS.md` first. It defines gates, Lite mode and loop-back.
 
-## Preconditions
+## 1. Choose where to start
 
-- User provides a **tracker URL** and/or existing `artifacts/tasks/<slug>/` folder.
-- `repo_root` set in `meta.yaml` when work targets a codebase outside the workspace.
+| Situation | Action |
+|-----------|--------|
+| Existing task folder | Resume at `current_phase` in `meta.yaml` |
+| Ticket link or pasted request | `sdlc-intake` |
+| Idea with no ticket | `sdlc-discover` |
+| "Scope changed" or reopened ticket | Loop-back rules, then the earliest reopened phase |
+| "Re-run <phase>" | Loop-back rules, then that phase. Refuse if an earlier phase is incomplete |
+| Status question | Report phase, approvals and what is needed next. Change nothing |
 
-## Phase order (do not skip)
+On resume, use `git diff` and `git log` to check whether completed artifacts changed after `completed_at` or `approved_at`. If one did, apply the loop-back rules.
 
-1. `sdlc-intake` → `intake.md`
-2. `sdlc-clarify` → `clarify.md` (stop until user answers)
-3. `sdlc-investigate` → `investigation.md`
-4. `sdlc-tech-select` → `tech.md`
-5. `sdlc-spec` → `spec.md` (stop for **spec sign-off**)
-6. `sdlc-plan` → `plan.md` (stop for **plan approval**)
-7. `sdlc-implement` → code + `implementation.md`
-8. `sdlc-verify` → `verify-report.md`
-9. `sdlc-review` → `review.md`
-10. `sdlc-harden` → `harden.md` (optional; user must request or security-sensitive)
+## 2. Run phases in order
 
-## Modes
+- **Full:** intake → clarify → investigate → tech-select → spec → plan
+- **Lite:** intake → investigate → plan
 
-| User intent | Action |
-|-------------|--------|
-| New task + link | Run phase 1 only unless user says "run through …" |
-| "Advance" / "next phase" | Run exactly **one** next phase after gate check |
-| "Full flow" | Chain phases with **mandatory stops** at clarify answers, spec sign-off, plan approval |
-| Named phase | Load that skill only; still verify prior artifact exists |
+Use the matching `sdlc-*` skill for each. Even if the user asks for the full flow, stop at every gate in CONVENTIONS.md.
 
-## Gate check (every phase)
+After intake is confirmed, suggest Lite if every condition is met. Continue in Full unless the user confirms.
 
-1. Read `artifacts/tasks/<slug>/meta.yaml`.
-2. Confirm required prior artifact file exists on disk.
-3. If human sign-off missing (`sign_offs.spec` / `sign_offs.plan`), refuse implement/plan respectively.
-4. On completion, update `meta.yaml` `phases.*.status` and `current_phase`.
+## 3. After plan approval
 
-## Subagents
+1. Ask the user to commit and push the task folder, or offer to do it.
+2. Post the plan link to the tracker by following `.aisdlc/connectors/README.md`.
+3. Set `sync.last_plan_commit_sha` to the plan's commit. Set `sync.jira_comment_posted: true` only once the comment is confirmed posted.
+4. Offer to commit the `meta.yaml` update separately.
 
-Follow [AGENTS.md](../../AGENTS.md). Prefer skills over subagents for artifact writing.
-
-## User-facing summary
-
-After each phase, reply with:
-
-1. **Slug** and path to artifact
-2. **Gate status** (what is unblocked next)
-3. **Explicit ask** if blocked on user input or sign-off
+A failed post never undoes plan approval. Stop here; do not implement.

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "matcher": "Shell|Write|Delete",
+        "command": "python3 .aisdlc/hooks/investigate_guard.py cursor"
+      }
+    ]
+  }
+}

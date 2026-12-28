@@ -1,60 +1,22 @@
 ---
 name: sdlc-clarify
-description: >-
-  Phase 2: Read intake.md and repo signals; ask high-value clarification
-  questions and record answers in clarify.md. Use after intake or when the user
-  wants to clarify requirements.
+description: AISDLC phase 2. Asks only the questions that change the work and records answers in clarify.md. Use after intake is confirmed or when the user wants to clarify a task's requirements.
 ---
 
 # SDLC clarify (phase 2)
 
-**Reads:** `intake.md`  
-**Emits:** `artifacts/tasks/<slug>/clarify.md`  
-**Gate:** `intake.md` must exist.
+**Input:** `intake.md`, plus `intent.md` if present · **Output:** `clarify.md` · **Gate:** every question answered
 
-## Step 1 — Gate
+Read `.aisdlc/CONVENTIONS.md` first.
 
-If `intake.md` missing → refuse; run `sdlc-intake` first.
+1. In the target repo, read `CLAUDE.md`, `AGENTS.md`, then `README.md`. Summarise the constraints that matter. If none exist, record an assumption and ask once about build, test and architecture rules.
+2. Work out what the ticket and repo already answer.
+3. Ask only questions whose answer would change **scope, architecture, security, compliance, deadline or acceptance**. Number them and say why each matters.
+4. Do not ask which stack to use; that is phase 4. Asking about constraints is fine.
+5. Record each answer with who gave it and when. "You decide" is an answer: record your choice as an assumption.
+6. Stop while any question is open.
+7. Record decisions and out-of-scope items. Complete the phase.
 
-## Step 2 — Absorb context
+If nothing needs asking, say so in `clarify.md` and ask the user to confirm.
 
-1. Read `intake.md` fully (verbatim + gaps).
-2. Light **repo signals** only: README, package manifests, obvious docs—do not deep-dive (that is investigate).
-3. List what is **already answered** by ticket vs unknown.
-
-## Step 3 — Questions (quality bar)
-
-Ask only questions that change **scope, architecture, security, compliance, deadline, or acceptance**.
-
-**Do not ask:**
-
-- Anything answered verbatim in the ticket
-- Preference questions with a sensible default documented as **Assumption**
-- "What stack?" — defer to **`sdlc-tech-select`** (you may ask *constraints*: "must stay on Java 17?")
-
-Batch questions in the chat (numbered). Use **AskQuestion** tool when available.
-
-## Step 4 — Write artifact
-
-Template: [clarify.md](../../artifacts/templates/clarify.md).
-
-- Fill Q&A table; leave `Answer` empty for open rows.
-- **Stop** if any row lacks answer—do not mark phase complete.
-
-When user answers, update rows, add **Decisions locked**, **Out of scope**.
-
-## Step 5 — Tech/language preview (optional, short)
-
-If requirements clearly imply a stack mismatch with repo, note in **Decisions locked** as *hypothesis*—full analysis is phase 4.
-
-## Step 6 — Complete gate
-
-All questions answered → `phases.clarify: complete`, `current_phase: investigate`, `phases.investigate: in_progress`.
-
-## User summary
-
-1. Count of open vs answered questions
-2. Link to `clarify.md`
-3. Next: **`sdlc-investigate`** (read-only code)
-
-No product code edits.
+**Next:** `sdlc-investigate`.

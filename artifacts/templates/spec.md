@@ -1,55 +1,32 @@
-# Specification: {{title}}
+# Spec: {{title}}
 
-- **Task ID:** {{task_id}}
-- **Status:** draft | **Sign-off:** pending
-- **Upstream:** [tech.md](./tech.md), [clarify.md](./clarify.md), [investigation.md](./investigation.md)
+## Problem and goals
 
-## Problem statement
+## In scope
 
-## Goals
+## Out of scope
 
-## Non-goals
+## Expected behaviour
 
-## Scope
-
-### In scope
-
--
-
-### Out of scope
-
--
-
-## User-visible behavior
-
-## Interfaces
-
-### API / contracts
-
-### UI (if applicable)
-
-### Events / messages
-
-## Data model changes
+<!-- Include interface, API and data changes where relevant. -->
 
 ## Edge cases
 
-| Case | Expected behavior |
-|------|-------------------|
+| Case | Expected result |
+|------|-----------------|
 | | |
 
 ## Acceptance criteria
 
-| ID | Criterion | Testable how |
-|----|-----------|--------------|
+| ID | Criterion | How to test |
+|----|-----------|-------------|
 | AC-1 | | |
 
 ## Options considered
 
-| Option | Pros | Cons | Verdict |
-|--------|------|------|---------|
-| A | | | |
-| B | | | |
+| Option | Pros | Cons | Decision |
+|--------|------|------|----------|
+| | | | |
 
 ## Risks
 
@@ -57,8 +34,38 @@
 |------|------------|--------|------------|
 | | | | |
 
-## Rollout / feature flags
+## Non-functional requirements
+
+| NFR | Requirement | Verification |
+|-----|-------------|--------------|
+| Performance | | |
+| Security / privacy | | |
+| Accessibility | | |
+| Reliability | | |
+
+## Observability & telemetry
+
+| Signal that proves it works | Type | Alert? |
+|-----------------------------|------|--------|
+| | | |
+
+## Success metrics
+
+| Metric | Target | How measured |
+|--------|--------|--------------|
+| | | |
+
+## Rollout & migration
+
+- Feature flags:
+- Schema/data migration:
+- Backward compatibility:
+- Rollback approach:
+
+## Flagged policy concerns
+
+| Policy source | Requirement | Spec section | Conflict? | Owner to resolve | Resolution or waiver |
+|---------------|-------------|--------------|-----------|------------------|----------------------|
+| | | | yes / no | | |
 
 ## Assumptions
-
--

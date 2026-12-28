@@ -1,46 +1,46 @@
 # Intake: {{title}}
 
-- **Task ID:** {{task_id}}
-- **Source:** {{source_url}}
-- **Captured:** {{timestamp}}
-- **Connector:** {{connector_status}}
-
-## Verbatim request
-
-<!-- Copy ticket/description from client or manager exactly. No paraphrasing. -->
-
-## Structured summary
+## Source
 
 | Field | Value |
 |-------|-------|
-| Type | bug / feature / chore / spike / unknown |
+| Ticket | {{id and URL, or "Pasted by {{name}}"}} |
+| Captured at | |
+| Loaded with | |
+| Intent | <!-- Link to intent.md, or None --> |
+
+## Verbatim request
+
+<!-- Exact text. Do not reword. -->
+
+## Relevant comments
+
+<!-- Quote exactly, with author and date. -->
+
+## Later additions
+
+<!-- Append only. Give date and source for each. -->
+
+## Summary
+
+| Field | Value |
+|-------|-------|
+| Type | |
 | Priority | |
-| Requestor | |
+| Requester | |
 | Deadline | |
 | Affected area | |
 
-## Comments (material)
+## Attachments and links
 
-<!-- Only comments that add requirements, constraints, or decisions. Quote verbatim when in doubt. -->
+| Name | Location | Read? |
+|------|----------|-------|
+| | | |
 
-## Attachments
+## Gaps
 
-| Name | Type | Notes | Local path |
-|------|------|-------|------------|
-| | | | |
-
-## Links referenced in ticket
-
--
-
-## Initial agent notes
-
-<!-- Parsing only; not a substitute for verbatim block. -->
-
-## Open gaps
-
-<!-- Items missing from ticket that will matter for clarify. -->
+| Gap | Answer (Lite only) | Answered by |
+|-----|--------------------|-------------|
+| | | |
 
 ## Assumptions
-
--

@@ -1,51 +1,39 @@
 # Tech selection: {{title}}
 
-- **Task ID:** {{task_id}}
-- **Investigation:** [investigation.md](./investigation.md)
+## Stack
 
-## Recommendation
+| Layer | Choice | Existing or new | Reason | Alternatives |
+|-------|--------|-----------------|--------|--------------|
+| Language / runtime | | | | |
+| Framework | | | | |
+| Data store | | | | |
+| Messaging | | | | |
+| Hosting | | | | |
+| Testing | | | | |
+| Observability | | | | |
 
-| Layer | Choice | Fit | Alternatives considered |
-|-------|--------|-----|-------------------------|
-| Language / runtime | | | |
-| Framework | | | |
-| Data store | | | |
-| Messaging / events | | | |
-| Hosting / deploy | | | |
-| Testing | | | |
-| Observability | | | |
+## Aspects
 
-## User preference
-
-<!-- Record what the user chose or confirmed. If agent suggested and user accepted, note that. -->
-
-## Aspect checklist
-
-| Aspect | Status | Notes |
-|--------|--------|-------|
-| Functional fit | ok / gap / unknown | |
+| Aspect | OK / gap / unknown | Notes |
+|--------|--------------------|-------|
+| Functional fit | | |
 | Performance | | |
-| Security & compliance | | |
-| Operability (deploy, rollback) | | |
+| Security and compliance | | |
+| Deployment and rollback | | |
 | Team familiarity | | |
-| Licensing & cost | | |
-| Third-party dependencies | | |
-| Migration / backwards compatibility | | |
+| Licensing and cost | | |
+| Migration and compatibility | | |
+
+## External systems
+
+| System | How it connects | Access needed |
+|--------|-----------------|---------------|
+| | | |
 
 ## Blockers
 
-| Blocker | Severity | Owner | Mitigation |
-|---------|----------|-------|------------|
-| | P0 / P1 / P2 | | |
-
-<!-- Empty table → write "None identified." -->
-
-## Dependencies on connectors
-
-| Integration | Needed for | Connection assumed |
-|-------------|------------|--------------------|
-| | | User will connect |
+| Blocker | P0 / P1 / P2 | Owner | Next step |
+|---------|--------------|-------|-----------|
+| | | | |
 
 ## Assumptions
-
--
