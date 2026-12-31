@@ -28,8 +28,10 @@ On resume, compare each completed artifact's modified time with its `completed_a
 
 ## 2. Run phases in order
 
-- **Full:** intake → clarify → investigate → tech-select → spec → plan
-- **Lite:** intake → investigate → plan
+- **Full:** intake → clarify → investigate → tech-select → spec → **web-design** → plan
+- **Lite:** intake → investigate → plan (web-design waived or mini block inside `plan.md`)
+
+Before `sdlc-plan` in Full mode: `web-design.md` must exist with `sign_offs.web_design`, or `phases.web_design.status: waived` with user-confirmed reason.
 
 Use the matching `sdlc-*` skill for each. Even if the user asks for the full flow, stop at every gate in CONVENTIONS.md.
 

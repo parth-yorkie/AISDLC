@@ -40,7 +40,10 @@ After each step the assistant gives you a short summary and a file. Open the fil
 | **Investigation** | `investigation.md` | The affected areas, and what must not break, make sense | `End investigation` |
 | **Technology** | `tech.md` | The tools are right and nothing is blocking the work | `Tech approved by Sam, Tech Lead` |
 | **Spec** | `spec.md` | It describes what you want, what is excluded and how success is checked | `Spec approved by Asha, Product Owner` |
+| **Web design** | `web-design.md` | Language, accessibility, speed, security, and technical design (data, APIs, URLs) are clear | `Web design approved by Sam, Tech Lead` |
 | **Plan** | `plan.md` | The tasks, tests and risks are clear enough to hand over | `Plan approved by Sam, Tech Lead` |
+
+In **Lite mode**, the web design step is usually skipped or folded into `plan.md`.
 
 If you started from an idea, you first review `intent.md`. Say `Intent approved by Asha, Product Owner`.
 
@@ -73,18 +76,24 @@ If the request changes, the assistant reopens the affected steps so you can revi
 
 ## Help
 
-**The assistant doesn't recognise AISDLC.** Restart your AI tool. If that doesn't help, install again and check the tool name.
+#### 1. The assistant doesn't recognise AISDLC.
+Restart your AI tool. If that doesn't help, install again and check the tool name.
 
-**It can't open my ticket.** Connect your tracker, or paste the ticket text and comments.
+#### 2. It can't open my ticket.
+Connect your tracker, or paste the ticket text and comments.
 
-**It says a change was blocked.** This protects your project during Investigation. Review `investigation.md`, then send `End investigation` as a message on its own.
+#### 3. It says a change was blocked.
+This protects your project during Investigation. Review `investigation.md`, then send `End investigation` as a message on its own.
 
-**"End investigation" didn't work.** Include the task name: `End investigation PROJ-123`. If it still doesn't work, see [ending it manually](hooks/README.md#end-read-only-mode).
+#### 4. "End investigation" didn't work.
+Include the task name: `End investigation PROJ-123`. If it still doesn't work, see [ending it manually](hooks/README.md#end-read-only-mode).
 
-**My company has security or brand rules.** Tell the assistant: `Add our policies to AISDLC`, and give it the files. It will check each spec against them.
+#### 5. My company has security or brand rules.
+Tell the assistant: `Add our policies to AISDLC`, and give it the files. It will check each spec against them.
 
-**I want the latest version.** Download it and repeat the install step. Your tasks and policies are kept.
+#### 6. I want the latest version.
+Download it and repeat the install step. Your tasks and policies are kept.
 
 ---
 
-Maintaining this pack? See [CONVENTIONS.md](CONVENTIONS.md), [hooks](hooks/README.md) and the [design plan](AISDLC-DELIVERY-PLAN.md).
+Maintaining this pack? See [CONVENTIONS.md](CONVENTIONS.md), [hooks](hooks/README.md), the [delivery plan](AISDLC-DELIVERY-PLAN.md), and the [web design phase plan](AISDLC-WEB-DESIGN-PLAN.md).

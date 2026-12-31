@@ -11,13 +11,14 @@ sync:
   jira_comment_posted: false
 
 mode: full                    # full | lite
-current_phase: intake         # discover | intake | clarify | investigate | tech_select | spec | plan
+current_phase: intake         # discover | intake | clarify | investigate | tech_select | spec | web_design | plan
 phases:                       # add discover only if Phase 0 runs
   intake: { complete: false, completed_at: null }
   clarify: { complete: false, completed_at: null }
   investigate: { complete: false, completed_at: null }
   tech_select: { complete: false, completed_at: null }
   spec: { complete: false, completed_at: null }
+  web_design: { status: pending, complete: false, completed_at: null }  # status: pending | complete | waived
   plan: { complete: false, completed_at: null }
 lite:
   waiver_reason: null
@@ -28,6 +29,7 @@ sign_offs:                    # approved_by: { name: ..., role: ... }
   intent: { approved: false, approved_by: null, approved_at: null }
   tech: { approved: false, approved_by: null, approved_at: null }
   spec: { approved: false, approved_by: null, approved_at: null }
+  web_design: { approved: false, approved_by: null, approved_at: null }
   plan: { approved: false, approved_by: null, approved_at: null }
 invalidated_at: null
 invalidated_reason: null

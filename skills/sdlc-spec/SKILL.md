@@ -21,4 +21,4 @@ Read `.aisdlc/CONVENTIONS.md` first. Lite skips this phase.
 
 Do not ask for sign-off while a policy conflict is unresolved.
 
-**Next:** `sdlc-plan`.
+**Next:** `sdlc-web-design` (Full). Lite skips spec; web-design is waived or folded into plan.

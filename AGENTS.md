@@ -16,7 +16,8 @@ Paths below are relative to the project root after installation.
 | 3 | `sdlc-investigate` | `investigation.md` |
 | 4 | `sdlc-tech-select` | `tech.md` |
 | 5 | `sdlc-spec` | `spec.md` |
-| 6 | `sdlc-plan` | `plan.md` |
+| 6 | `sdlc-web-design` | `web-design.md` |
+| 7 | `sdlc-plan` | `plan.md` |
 
 ## Subagents
 

@@ -32,7 +32,7 @@ Rules shared by every phase. Paths are relative to the project root after instal
 2. Set `phases.<phase>.complete: true` and `completed_at` to the current ISO 8601 time.
 3. Tell the user the file path, the key findings and the next step.
 
-Phase names in `meta.yaml`: `discover`, `intake`, `clarify`, `investigate`, `tech_select`, `spec`, `plan`.
+Phase names in `meta.yaml`: `discover`, `intake`, `clarify`, `investigate`, `tech_select`, `spec`, `web_design`, `plan`.
 
 ## Gates
 
@@ -44,6 +44,7 @@ Phase names in `meta.yaml`: `discover`, `intake`, `clarify`, `investigate`, `tec
 | Investigate | Read-only mode ended by the user | Person running the task | `phases` |
 | Tech select | Stack confirmed, no P0 blockers | Engineer or tech lead | `sign_offs.tech` |
 | Spec | Spec signed off, no unresolved policy conflict | Product owner | `sign_offs.spec` |
+| Web design | Design approved, or phase waived with reason | Engineer or tech lead | `sign_offs.web_design` or `phases.web_design.status: waived` |
 | Plan | Plan approved | Engineer or tech lead | `sign_offs.plan` |
 
 To record a sign-off, set `approved: true`, `approved_by: { name: ..., role: ... }` and `approved_at`. Use only what a person explicitly tells you. If the name or role is missing, ask for it.
@@ -59,7 +60,7 @@ Suggest Lite only when **all** of these are true:
 - Single file or known fix
 - No security or compliance impact
 
-The user must confirm before you set `mode: lite`. They may also choose Lite when a condition is not met. Either way, record the reason in `lite.waiver_reason` and set `lite.skipped_phases: [clarify, tech_select, spec]`. The default is always `full`.
+The user must confirm before you set `mode: lite`. They may also choose Lite when a condition is not met. Either way, record the reason in `lite.waiver_reason` and set `lite.skipped_phases: [clarify, tech_select, spec, web_design]` (add `web_design` to skipped when the mini block in `plan.md` replaces `web-design.md`). The default is always `full`.
 
 If the user wants a separate `clarify.md`, run clarify and remove it from `skipped_phases`.
 
@@ -72,8 +73,9 @@ When a completed artifact changes, clear everything it affects:
 | `intent.md`, `research.md` or `intake.md` | Intake and everything after it |
 | `clarify.md` | Investigate and everything after it |
 | `investigation.md` | Tech select and everything after it |
-| `tech.md` | Spec and plan |
-| `spec.md` | Spec sign-off and plan |
+| `tech.md` | Spec, web design and plan |
+| `spec.md` | Web design and plan |
+| `web-design.md` | Plan approval |
 | `plan.md` | Plan approval |
 
 If `intent.md` or `tech.md` changed, clear its own sign-off too.
@@ -90,4 +92,4 @@ If `intent.md` or `tech.md` changed, clear its own sign-off too.
 
 ## Source of truth
 
-After sign-off, `spec.md` and `plan.md` in the task folder override the ticket. If the ticket is reopened, treat it as a scope change.
+After sign-off, `spec.md`, `web-design.md` (when applicable), and `plan.md` in the task folder override the ticket. If the ticket is reopened, treat it as a scope change.

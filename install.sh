@@ -24,6 +24,8 @@ command -v python3 >/dev/null || { echo "python3 is required." >&2; exit 1; }
 shared="$project/.aisdlc"
 mkdir -p "$shared/hooks" "$shared/config" "$shared/connectors" "$shared/artifacts/templates"
 cp "$pack/AGENTS.md" "$pack/CONVENTIONS.md" "$shared/"
+[ -f "$pack/AISDLC-WEB-DESIGN-PLAN.md" ] && cp "$pack/AISDLC-WEB-DESIGN-PLAN.md" "$shared/"
+[ -f "$pack/AISDLC-DELIVERY-PLAN.md" ] && cp "$pack/AISDLC-DELIVERY-PLAN.md" "$shared/"
 cp "$pack/hooks/"*.py "$pack/hooks/"*.json "$pack/hooks/README.md" "$shared/hooks/"
 cp "$pack/config/"*.example.yaml "$shared/config/"
 cp "$pack/connectors/README.md" "$shared/connectors/"

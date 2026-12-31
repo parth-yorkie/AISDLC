@@ -1,7 +1,7 @@
 # AISDLC Delivery Pack — Planning Document (v1.5)
 
 **Purpose:** Portable, high-class **AI SDLC** from **greenfield discovery** or **tracker link** → **`plan.md`**.  
-**Scope boundary:** Optional **Phase 0** + phases **1–6** (through **Plan**). No implement, verify, review, or harden in v1.  
+**Scope boundary:** Optional **Phase 0** + phases **1–7** (through **Plan**, including **`sdlc-web-design`**). No implement, verify, review, or harden in v1. See [AISDLC-WEB-DESIGN-PLAN.md](./AISDLC-WEB-DESIGN-PLAN.md).  
 **Hosts:** Cursor, Claude, Gemini — `SKILL.md` + `AGENTS.md` + MCP + (where available) hooks.  
 **Aligned with:** Reference AI-Native SDLC Playbook (PDF) — gaps addressed in [§4](#4-playbook-gap-fixes).  
 **Status:** Pack scaffolded; ready for verification — use [§14 Checklist](#14-verification-checklist).
@@ -19,7 +19,8 @@ When a PM/client shares **Jira, Linear, GitHub issue, or paste**:
 3. **Investigate** codebase **read-only**.
 4. **Confirm tech** (all aspects) + **blockers**.
 5. **Spec** with options, risks, NFRs, rollout, policy flags, testable AC.
-6. **Plan** (tasks, tests, metrics) → **stop before code**.
+6. **Web design** (`web-design.md`) — stack, a11y, CWV, system/data/API/SEO design.
+7. **Plan** (tasks, tests, metrics) → **stop before code**.
 
 ### Path B — Greenfield / pre-ticket
 
@@ -39,15 +40,16 @@ Third-party tools: **assume user connects** MCP; skills fail gracefully with con
 | 3 | `sdlc-investigate` | Yes | `investigation.md` |
 | 4 | `sdlc-tech-select` | Yes (skippable in **Lite**) | `tech.md` |
 | 5 | `sdlc-spec` | Yes (skippable in **Lite**) | `spec.md` |
-| 6 | `sdlc-plan` | Yes — **terminal** | `plan.md` |
-| 7–10 | implement → harden | **No** (future *build* pack) | — |
+| 6 | `sdlc-web-design` | Yes (waivable in **Lite**) | `web-design.md` |
+| 7 | `sdlc-plan` | Yes — **terminal** | `plan.md` |
+| 8–11 | implement → harden | **No** (future *build* pack) | — |
 
 **Naming**
 
 | Phrase | Meaning |
 |--------|---------|
-| Plan-boundary AISDLC | Phase 0 (opt) + 1–6 through **`sdlc-plan`**. |
-| Plan phase (single row) | Only **`sdlc-plan`** after spec sign-off. |
+| Plan-boundary AISDLC | Phase 0 (opt) + 1–7 through **`sdlc-plan`**. |
+| Plan phase (single row) | Only **`sdlc-plan`** after web-design approval or waiver. |
 
 ---
 
@@ -61,7 +63,8 @@ Third-party tools: **assume user connects** MCP; skills fail gracefully with con
 | 3 | `sdlc-investigate` | Clarify complete; in **Lite**, intake confirmed (`clarify.md` not required) | Repo **read-only** + target `CLAUDE.md` / `AGENTS.md` | `investigation.md` | Blast radius acknowledged (recommended, not blocking) |
 | 4 | `sdlc-tech-select` | Investigation done | Constraints + investigation | `tech.md` | Stack confirmed; no P0 blockers |
 | 5 | `sdlc-spec` | `tech.md` (+ org **policy skills**) | All prior + policies | `spec.md` | **Spec sign-off** |
-| 6 | `sdlc-plan` | Spec signed off; in **Lite**, investigation done | `spec.md`, `tech.md`, `investigation.md`; in **Lite**, `intake.md` + `investigation.md` | `plan.md` | **Plan approval** → **END** |
+| 6 | `sdlc-web-design` | Spec signed off | All prior; see [AISDLC-WEB-DESIGN-PLAN.md](./AISDLC-WEB-DESIGN-PLAN.md) | `web-design.md` | **Web design approval** or **waived** |
+| 7 | `sdlc-plan` | Web design approved/waived; in **Lite**, investigation done | `web-design.md` (or waiver), `spec.md`, … | `plan.md` | **Plan approval** → **END** |
 
 **Entry routing (orchestrator)**
 
@@ -69,7 +72,7 @@ Third-party tools: **assume user connects** MCP; skills fail gracefully with con
 |-----------|----------|
 | Validated ticket link | Phase **1** (`sdlc-intake`) |
 | Greenfield idea, no ticket | Phase **0** → then intake (create/link ticket) |
-| **Lite** sizing (see §6) | Phase **1** → **3** → **6** (skip 2, 4 and 5 with waiver in `meta.yaml`) |
+| **Lite** sizing (see §6) | Phase **1** → **3** → **7** (skip clarify, tech, spec, web-design with waiver in `meta.yaml`) |
 
 **Orchestrator:** `sdlc-orchestrator` — gates, **Lite** mode, **loop-back** invalidation (§7), tracker sync (§4.2).
 
@@ -508,10 +511,11 @@ aisdlc-delivery/
 ├── artifacts/templates/
 │   ├── intent.md
 │   ├── research.md              # used only for long research
-│   ├── intake.md … plan.md
+│   ├── intake.md … plan.md, web-design.md
 └── skills/
     ├── sdlc-orchestrator/
     ├── sdlc-discover/             # optional phase 0
+    ├── sdlc-web-design/
     └── sdlc-intake … sdlc-plan/
 ```
 
@@ -551,6 +555,7 @@ Decisions 1–6 settle the open questions from v1.2. Decision 7 was added in v1.
 | 2026-12-28 | v1.3 — open questions settled (§17): single `intent.md`, human-confirmed Lite, non-blocking Jira write-back |
 | 2026-12-28 | v1.4 — pack scaffolded; installer added; one command ends read-only mode on every host; hook blocks all other writes |
 | 2026-12-28 | v1.5 — user-centred README; no git or terminal steps for users; investigation ends with a chat message; reopened approvals kept in `history` |
+| 2026-12-31 | v1.6 — `sdlc-web-design` phase wired (skill, orchestrator, CONVENTIONS, config, README, install) |
 
 ---
 

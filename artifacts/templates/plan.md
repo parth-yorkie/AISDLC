@@ -6,7 +6,11 @@
 
 <!-- What to build, why, and the decisions already made. -->
 
-**Background:** <!-- Links to earlier artifacts -->
+**Background:** <!-- Link spec.md; link web-design.md when Full and not waived -->
+
+## Web and technical design (Lite only)
+
+<!-- Omit in Full when web-design.md exists. In Lite, one block: stack, a11y/perf/security, which technical design rows apply. -->
 
 ## Acceptance criteria
 
